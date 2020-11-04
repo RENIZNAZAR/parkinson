@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Parkinson Disease Prediction Model</title>
+    <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css"
+        integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+</head>
+
+<body style="background-color: #f8f8ff;">
+    <br>
+    <section>
+        <center>
+            <h1>Parkinson Disease Prediction</h1>
+        </center>
+    </section>
+    <br>
+    <section>
+        <div class="container">
+            <form action="{{url_for('predict')}}" method="post">
+                <div class="row">
+                    <div class="col-md-6 form-group  ">
+                        <input type="text" name="Name" placeholder="Name" required="required" class="form-control">
+                    </div>
+                    <div class="col-md-6 form-group  ">
+                        <input class="form-control" type="text" name="Average vocal fundamental frequency"
+                            placeholder="Average vocal fundamental frequency" required="required">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-6  ">
+                        <input class="form-control" type="text" name="Maximum vocal fundamental frequency"
+                            placeholder="Maximum vocal fundamental frequency" required="required">
+                    </div>
+                    <div class="col-md-6 form-group  ">
+                        <input class="form-control" type="text" name="Minimum vocal fundamental frequency"
+                            placeholder="Minimum vocal fundamental frequency" required="required">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group  "><input class="form-control" type="text" name="MDVP:Jitter(%)"
+                            placeholder="MDVP:Jitter(%)" required="required"></div>
+                    <div class="col-md-6 form-group  "><input class="form-control" type="text" name="MDVP:Jitter(Abs)"
+                            placeholder="MDVP:Jitter(Abs)" required="required"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group  "><input class="form-control" type="text" name="MDVP:RAP"
+                            placeholder="MDVP:RAP" required="required"></div>
+                    <div class="col-md-6 form-group  "><input class="form-control" type="text" name="MDVP:PPQ"
+                            placeholder="MDVP:PPQ" required="required"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group  "> <input class="form-control" type="text" name="Jitter:DDP"
+                            placeholder="Jitter:DDP" required="required"></div>
+                    <div class="col-md-6 form-group  "> <input class="form-control" type="text" name="MDVP:shimmer"
+                            placeholder="MDVP:shimmer" required="required"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group  "> <input class="form-control" type="text" name="MDVP:shimmer(dB)"
+                            placeholder="MDVP:shimmer(dB)" required="required"></div>
+                    <div class="col-md-6 form-group  "><input class="form-control" type="text" name="Shimmer:APQ3"
+                            placeholder="Shimmer:APQ3" required="required"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group  "><input class="form-control" type="text" name="Shimmer:APQ5"
+                            placeholder="Shimmer:APQ5" required="required"></div>
+                    <div class="col-md-6 form-group  ">
+                        <input class="form-control" type="text" name="MDVP:APQ" placeholder="MDVP:APQ"
+                            required="required">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-group"><input class="form-control" type="text" name="SHIMMER:DDA"
+                            placeholder="SHIMMER:DDA" required="required"></div>
+                    <div class="col-md-6 form-group"> <input class="form-control" type="text" name="NHR"
+                            placeholder="NHR" required="required"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <input class="form-control" type="text" name="HNR" placeholder="HNR" required="required"></div>
+                    <div class="col-md-6 form-group"><input class="form-control" type="text" name="RPDE"
+                            placeholder="RPDE" required="required"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group"> <input class="form-control" type="text" name="D2" placeholder="D2"
+                            required="required"></div>
+                    <div class="col-md-6 form-group"><input class="form-control" type="text" name="DFA"
+                            placeholder="DFA" required="required"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group"> <input class="form-control" type="text" name="spread1"
+                            placeholder="spread1" required="required"></div>
+                    <div class="col-md-6 form-group"> <input class="form-control" type="text" name="spread2"
+                            placeholder="spread2" required="required"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group"><input class="form-control" type="text" name="PPE"
+                            placeholder="PPE" required="required">
+                    </div>
+                </div>
+
+                <div >
+                    <button type="submit" class="btn btn-primary col-md-12">Predict</button>
+                </div>
+
+            </form>
+        </div>
+
+    </section>
+
+    <br>
+    <br>
+    {% if prediction_text %}
+    <section>
+        <div class="container">
+            <center>
+                <h5>{{ prediction_text }}</h5>
+            </center>
+        </div>
+    </section>
+    <br>
+    <br>
+    {% endif %}
+</body>
+
+</html>
